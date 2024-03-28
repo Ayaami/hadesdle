@@ -3,15 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <title>Prodle</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="hello.js"></script>
+<script src="Entry.js"></script>
+<script src="database.js"></script>
+<script src="guesser.js"></script>
 <div class="search-container">
         <input id="guess" type="text" placeholder="Search.." name="search">
         <button id="test" onclick="guess()">Submit</button>
-    <div id="result">
-        No result
+    <div id="result" class="flex-container">
+        <div id="name-container">a</div>
+        <div id="team-container">b</div>
+        <div id="country-container">c</div>
+        <div id="role-container">d</div>
+        <div id="titles-container">e</div>
     </div>
 </div>
 </body>
