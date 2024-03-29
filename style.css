@@ -5,4 +5,19 @@
 .flex-container > div {
     margin: 10px;
     padding: 20px;
+    width: 10%;
+    border: 2px solid black;
+    text-align: center;
+}
+
+.wrong-guess {
+    background-color: lightcoral;
+}
+
+.right-guess {
+    background-color: lightgreen;
+}
+
+.partly-guess {
+    background-color: coral;
 }
