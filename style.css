@@ -8,6 +8,7 @@
     width: 10%;
     border: 2px solid black;
     text-align: center;
+    overflow-wrap: break-word;
 }
 
 .wrong-guess {
@@ -19,5 +20,5 @@
 }
 
 .partly-guess {
-    background-color: coral;
+    background-color: orange;
 }

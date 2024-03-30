@@ -1,31 +1,33 @@
-let guesses = 0;
-const params = ["team","country","role","birthyear"];
+const params = ["name","team","nationality","role","birthyear"];
 
 function guess() {
-    let guess = db.get($('#guess').val());
+    let guess;
+    let rightGuess = true;
+    for (var i = 0; i < db.players.length; i++) {
+        if (db.players[i].name === $('#guess').val()) {
+            guess = db.players[i];
+            i = db.players.length;
+        }
+    }
+
     let res = "<div class='flex-container'>";
-    if (guess.team === todayData.team) {
-        res += "<div class='right-guess'>" + guess.team + "</div>";
-    } else {
-        res += "<div class='wrong-guess'>" + guess.team + "</div>";
-    }
-    if (guess.country === todayData.country) {
-        res += "<div class='right-guess'>" + guess.country + "</div>";
-    } else {
-        res += "<div class='wrong-guess'>" + guess.country + "</div>";
-    }
-    if (guess.role === todayData.role) {
-        res += "<div class='right-guess'>" + guess.role + "</div>";
-    } else {
-        res += "<div class='wrong-guess'>" + guess.role + "</div>";
-    }
-    if (guess.birthyear === todayData.birthyear) {
-        res += "<div class='right-guess'>" + guess.birthyear + "</div>";
-    } else {
-        res += "<div class='wrong-guess'>" + guess.birthyear + "</div>";
-    }
+    params.forEach(function (param) {
+        let paramValue = guess[param];
+        if (paramValue === todayPlayer[param]) {
+            res += "<div class='right-guess'>" + paramValue + "</div>";
+        } else if (param === "nationality" && paramValue.filter(value => todayPlayer[param].includes(value)).length > 0) {
+            res += "<div class='partly-guess'>" + paramValue + "</div>";
+        }
+        else {
+            res += "<div class='wrong-guess'>" + paramValue + "</div>";
+            rightGuess = false;
+        }
+    });
     res += "</div>"
     $('#guess-container').append(res);
-    guesses++;
+    if (rightGuess) {
+        $('#guess').prop('disabled', true);
+        $('#submit').prop('disabled', true);
+    } $('#guess').val('');
 }
 

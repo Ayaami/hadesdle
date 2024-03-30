@@ -7,15 +7,20 @@
 </head>
 <body>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="Entry.js"></script>
 <script src="database.js"></script>
 <script src="guesser.js"></script>
 <div class="search-container">
         <input id="guess" type="text" placeholder="Search.." name="search">
-        <button id="test" onclick="guess()">Submit</button>
+        <button id="submit" onclick="guess()">Submit</button>
 </div>
 <div id="guess-container">
-
+    <div class="flex-container">
+        <div>Name</div>
+        <div>Team</div>
+        <div>Nationality</div>
+        <div>Role</div>
+        <div>Birthyear</div>
+    </div>
 </div>
 </body>
 </html>
