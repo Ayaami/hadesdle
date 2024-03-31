@@ -1,5 +1,19 @@
+body {
+    text-align: center;
+}
+
+.search-container {
+    margin-bottom: 40px;
+    margin-top: 20px;
+}
+
+#guess, #submit {
+    font-size: 120%;
+}
+
 .flex-container {
     display: flex;
+    justify-content: center;
 }
 
 .flex-container > div {
@@ -9,6 +23,13 @@
     border: 2px solid black;
     text-align: center;
     overflow-wrap: break-word;
+}
+
+#columns > div {
+    border: 0 solid black;
+    border-bottom: 4px solid black;
+    padding-bottom: 10px;
+    margin: 12px 12px 20px;
 }
 
 .wrong-guess {
