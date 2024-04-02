@@ -20,12 +20,20 @@ function guess() {
     let res = "<div class='flex-container'>";
     params.forEach(function (param) {
         let paramValue = guess[param];
-        if (paramValue === todayPlayer[param]) {
+        let todayPlayerValue = todayPlayer[param];
+        if (param === "nationality") {
+            if (paramValue.length === todayPlayerValue.length && paramValue.toString() === todayPlayerValue.toString()) {
+                res += "<div class='right-guess'>" + paramValue + "</div>";
+            } else if (paramValue.filter(value => todayPlayerValue.includes(value)).length > 0) {
+                res += "<div class='partly-guess'>" + paramValue + "</div>";
+            } else {
+                res += "<div class='wrong-guess'>" + paramValue + "</div>";
+                rightGuess = false;
+            }
+        } else if (paramValue === todayPlayerValue) {
             res += "<div class='right-guess'>" + paramValue + "</div>";
-        } else if (param === "nationality" && paramValue.filter(value => todayPlayer[param].includes(value)).length > 0) {
-            res += "<div class='partly-guess'>" + paramValue + "</div>";
         } else if (param === "birthyear") {
-            if (paramValue < todayPlayer[param]) {
+            if (paramValue < todayPlayerValue) {
                 res += "<div class='wrong-guess'>" + paramValue + "&#9&#8593" + "</div>";
             } else {
                 res += "<div class='wrong-guess'>" + paramValue + "&#9&#8595" + "</div>";
