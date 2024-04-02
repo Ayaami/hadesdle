@@ -18,3 +18,7 @@ const db = JSON.parse('{"players" : [' +
 const todayPlayer = db.players[Math.floor(Math.random() * db.players.length)];
 console.log(todayPlayer);
 
+let playerNames = [];
+db.players.forEach(player => {playerNames.push(player.name)});
+
+

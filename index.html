@@ -10,9 +10,14 @@
 <script src="database.js"></script>
 <script src="guesser.js"></script>
 <div class="search-container">
+    <div class="autocomplete">
         <input id="guess" type="text" placeholder="Search.." name="search">
-        <button id="submit" onclick="guess()">Submit</button>
+    </div>
+    <button id="submit" onclick="guess()">Submit</button>
 </div>
+<script>
+    autocomplete(document.getElementById("guess"), playerNames);
+</script>
 <div id="guess-container">
     <div class="flex-container" id="columns">
         <div class="column">Name</div>
