@@ -2,7 +2,7 @@ const params = ["name","team","nationality","role","birthyear"];
 let guesses = [];
 
 function guess() {
-    const guessedName = $('#guess').val().toUpperCase();
+    let guessedName = $('#guess').val();
     console.log(guessedName);
     if (guesses.includes(guessedName)) {
         return;
@@ -10,6 +10,7 @@ function guess() {
         guesses.push(guessedName);
         playerNames.splice(playerNames.indexOf(guessedName), 1);
     }
+    guessedName = guessedName.toUpperCase();
     let guess;
     let rightGuess = true;
     for (var i = 0; i < db.players.length; i++) {
@@ -52,7 +53,7 @@ function guess() {
     } $('#guess').val('');
 }
 
-function autocomplete(inp, arr) {
+function autocomplete(inp) {
     /*the autocomplete function takes two arguments,
     the text field element and an array of possible autocompleted values:*/
     var currentFocus;
@@ -72,14 +73,14 @@ function autocomplete(inp, arr) {
         /*for each item in the array...*/
         for (i = 0; i < playerNames.length; i++) {
             /*check if the item starts with the same letters as the text field value:*/
-            if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+            if (playerNames[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
                 /*create a DIV element for each matching element:*/
                 b = document.createElement("DIV");
                 /*make the matching letters bold:*/
-                b.innerHTML = "<strong>" + arr[i].substr(0, val.length) + "</strong>";
-                b.innerHTML += arr[i].substr(val.length);
+                b.innerHTML = "<strong>" + playerNames[i].substr(0, val.length) + "</strong>";
+                b.innerHTML += playerNames[i].substr(val.length);
                 /*insert a input field that will hold the current array item's value:*/
-                b.innerHTML += "<input type='hidden' value='" + arr[i] + "'>";
+                b.innerHTML += "<input type='hidden' value='" + playerNames[i] + "'>";
                 /*execute a function when someone clicks on the item value (DIV element):*/
                 b.addEventListener("click", function(e) {
                     /*insert the value for the autocomplete text field:*/
