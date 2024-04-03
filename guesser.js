@@ -2,17 +2,18 @@ const params = ["name","team","nationality","role","birthyear"];
 let guesses = [];
 
 function guess() {
-    const guessedName = $('#guess').val();
+    const guessedName = $('#guess').val().toUpperCase();
     console.log(guessedName);
     if (guesses.includes(guessedName)) {
         return;
     } else {
         guesses.push(guessedName);
+        playerNames.splice(playerNames.indexOf(guessedName), 1);
     }
     let guess;
     let rightGuess = true;
     for (var i = 0; i < db.players.length; i++) {
-        if (db.players[i].name === guessedName) {
+        if (db.players[i].name.toUpperCase() === guessedName) {
             guess = db.players[i];
             i = db.players.length;
         }
@@ -69,7 +70,7 @@ function autocomplete(inp, arr) {
         /*append the DIV element as a child of the autocomplete container:*/
         this.parentNode.appendChild(a);
         /*for each item in the array...*/
-        for (i = 0; i < arr.length; i++) {
+        for (i = 0; i < playerNames.length; i++) {
             /*check if the item starts with the same letters as the text field value:*/
             if (arr[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
                 /*create a DIV element for each matching element:*/
@@ -105,7 +106,7 @@ function autocomplete(inp, arr) {
             /*If the arrow UP key is pressed,
             decrease the currentFocus variable:*/
             currentFocus--;
-            /*and and make the current item more visible:*/
+            /*and make the current item more visible:*/
             addActive(x);
         } else if (e.keyCode == 13) {
             /*If the ENTER key is pressed, prevent the form from being submitted,*/
