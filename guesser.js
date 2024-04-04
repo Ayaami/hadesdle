@@ -9,6 +9,13 @@ function guess() {
     } else {
         guesses.push(guessedName);
         playerNames.splice(playerNames.indexOf(guessedName), 1);
+        /*
+        let c = new Date();
+        c.setHours(25,59,59);
+        console.log("guesses=" + guesses.toString() + "; expires=" + c.toUTCString());
+        document.cookie = "guesses=" + guesses.toString() + "; expires=" + c.toUTCString() +";";
+        console.log(decodeURIComponent(document.cookie).toString());
+         */
     }
     guessedName = guessedName.toUpperCase();
     let guess;
