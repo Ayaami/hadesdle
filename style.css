@@ -1,7 +1,13 @@
 @import url("autocomplete.css");
+@font-face {
+    font-family: DrukWide;
+    src: url(DrukWide-Bold-Trial.otf);
+}
+
 
 body {
     text-align: center;
+    font-family: DrukWide;
 }
 
 .search-container {
@@ -21,10 +27,12 @@ body {
 .flex-container > div {
     margin: 10px;
     padding: 20px;
-    width: 10%;
+    width: 8%;
     border: 2px solid black;
     text-align: center;
     overflow-wrap: break-word;
+    font-size: 90%;
+    font-weight: bold;
 }
 
 #columns > div {

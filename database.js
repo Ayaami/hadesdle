@@ -15,6 +15,7 @@ const db = JSON.parse('{"players" : [' +
     '{ "name":"Mikyx", "nationality": ["Slovenia"], "birthyear":"1998", "team":"G2 Esports", "role":"Support"},' +
     '{ "name":"Adam", "nationality": ["France"], "birthyear":"2001", "team":"Team BDS", "role":"Top Laner"},' +
     '{ "name":"Sheo", "nationality": ["France"], "birthyear":"2001", "team":"Team BDS", "role":"Jungler"},' +
+    '{ "name":"nuc", "nationality": ["France"], "birthyear":"2002", "team":"Team BDS", "role":"Mid Laner"},' +
     '{ "name":"Ice", "nationality": ["South Korea"], "birthyear":"2001", "team":"Team BDS", "role":"Bot Laner"},' +
     '{ "name":"Labrov", "nationality": ["Greece"], "birthyear":"2002", "team":"Team BDS", "role":"Support"},' +
     '{ "name":"Irrelevant", "nationality": ["Germany"], "birthyear":"2001", "team":"SK Gaming", "role":"Top Laner"},' +
