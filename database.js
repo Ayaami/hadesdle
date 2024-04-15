@@ -1,11 +1,20 @@
-/*
 let dailyPlayer;
-fetch("dailyPlayer.json")
-.then(response => response.json())
-.then(json => dailyPlayer = JSON.parse(json));
+function initDailyPlayer() {
 
-console.log(dailyPlayer);
-*/
+    fetch("./dailyPlayer.json")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("HTTP error " + response.status);
+            }
+            return response.json();
+        })
+        .then(json => savePlayer(json));
+}
+
+function savePlayer(player) {
+    dailyPlayer = player;
+}
+
 
 const db = JSON.parse('{"players" : [' +
     '{ "name":"BrokenBlade", "nationality": ["Germany","Turkey"], "birthyear":"2000", "team":"G2 Esports", "role":"Top Laner"},' +

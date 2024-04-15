@@ -11,7 +11,6 @@ function initializeGuesses() {
     }
 }
 
-
 function guess(name = "") {
     let guessedName;
     if (!name) {
@@ -19,18 +18,14 @@ function guess(name = "") {
     } else {
         guessedName = name;
     }
-    console.log(guessedName);
     if (guesses.includes(guessedName)) {
         return;
     } else {
         guesses.push(guessedName);
         playerNames.splice(playerNames.indexOf(guessedName), 1);
-
         let c = new Date();
         c.setHours(23,59,59);
-        console.log("guesses=" + guesses.toString() + "; expires=" + c.toUTCString());
         document.cookie = "guesses=" + guesses.toString() + "; expires=" + c.toUTCString() +";";
-        console.log(decodeURIComponent(document.cookie).toString());
 
     }
     guessedName = guessedName.toUpperCase();
