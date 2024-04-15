@@ -1,21 +1,37 @@
 const params = ["name","team","nationality","role","birthyear"];
 let guesses = [];
 
-function guess() {
-    let guessedName = $('#guess').val();
+function initializeGuesses() {
+    if (document.cookie.length !== 0) {
+        let cookies = document.cookie.split(";");
+        let cookieGuesses = cookies[0].substring(8).split(",");
+        for (let i = 0; i < cookieGuesses.length; i++) {
+            guess(cookieGuesses[i]);
+        }
+    }
+}
+
+
+function guess(name = "") {
+    let guessedName;
+    if (!name) {
+        guessedName = $('#guess').val();
+    } else {
+        guessedName = name;
+    }
     console.log(guessedName);
     if (guesses.includes(guessedName)) {
         return;
     } else {
         guesses.push(guessedName);
         playerNames.splice(playerNames.indexOf(guessedName), 1);
-        /*
+
         let c = new Date();
-        c.setHours(25,59,59);
+        c.setHours(23,59,59);
         console.log("guesses=" + guesses.toString() + "; expires=" + c.toUTCString());
         document.cookie = "guesses=" + guesses.toString() + "; expires=" + c.toUTCString() +";";
         console.log(decodeURIComponent(document.cookie).toString());
-         */
+
     }
     guessedName = guessedName.toUpperCase();
     let guess;

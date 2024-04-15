@@ -15,9 +15,6 @@
     </div>
     <button id="submit" onclick="guess()">Submit</button>
 </div>
-<script>
-    autocomplete(document.getElementById("guess"));
-</script>
 <div id="guess-container">
     <div class="flex-container" id="columns">
         <div class="column">Name</div>
@@ -27,5 +24,9 @@
         <div class="column">Birthyear</div>
     </div>
 </div>
+<script>
+    autocomplete(document.getElementById("guess"));
+    initializeGuesses();
+</script>
 </body>
 </html>
