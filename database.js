@@ -1,12 +1,3 @@
-let todayPlayer;
-async function initDailyPlayer() {
-    todayPlayer = await fetch("./dailyPlayer.json")
-        .then(response => response.json())
-        .then( json => {
-            return json;
-        });
-}
-
 const db = JSON.parse('{"players" : [' +
     '{ "name":"BrokenBlade", "nationality": ["Germany","Turkey"], "birthyear":"2000", "team":"G2 Esports", "role":"Top Laner"},' +
     '{ "name":"Yike", "nationality": ["Sweden","Peru"], "birthyear":"2000", "team":"G2 Esports", "role":"Jungler"},' +
@@ -58,12 +49,3 @@ const db = JSON.parse('{"players" : [' +
     '{ "name":"Upset", "nationality": ["Germany"], "birthyear":"1999", "team":"Karmine Corp", "role":"Bot Laner"},' +
     '{ "name":"Targamas", "nationality": ["Belgium"], "birthyear":"2000", "team":"Karmine Corp", "role":"Support"}' +
     ']}');
-/*
-const todayPlayer = db.players[Math.floor(Math.random() * db.players.length)];
-console.log(todayPlayer);
- */
-
-let playerNames = [];
-db.players.forEach(player => {playerNames.push(player.name)});
-
-
