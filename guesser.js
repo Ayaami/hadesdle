@@ -1,7 +1,7 @@
 const params = ["name","team","nationality","role","birthyear"];
 let guesses = [];
 
-function initializeGuesses() {
+function initGuesses() {
     if (document.cookie.length !== 0) {
         let cookies = document.cookie.split(";");
         let cookieGuesses = cookies[0].substring(8).split(",");
