@@ -53,3 +53,11 @@ body {
 .partly-guess {
     background-color: orange;
 }
+
+#countdown, #streak {
+    margin-top: 10px;
+    border: 1px solid black;
+    border-radius: 2px;
+    width: 10%;
+    text-align: center;
+}

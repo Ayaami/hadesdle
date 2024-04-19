@@ -55,6 +55,17 @@ function guess(name = "") {
     if (rightGuess) {
         $('#guess').prop('disabled', true);
         $('#submit').prop('disabled', true);
+        initCountdown();
+        incrementStreak();
     } $('#guess').val('');
+}
+
+function incrementStreak() {
+    streak ++;
+    let date = new Date();
+    date.setDate(date.getDate() + 1);
+    date.setHours(23,59,59);
+    document.cookie = "streak=" + streak.toString() + "; expires=" + date.toUTCString() +";";
+    $('#streak').html(streak);
 }
 

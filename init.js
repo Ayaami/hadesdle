@@ -2,6 +2,9 @@ let todayPlayer;
 let playerNames = [];
 const params = ["name","team","nationality","role","birthyear"];
 let guesses = [];
+let cookies = [];
+let cookieMap = new Map();
+let streak = 0;
 async function initDailyPlayer() {
     todayPlayer = await fetch("./dailyPlayer.json")
         .then(response => response.json())
@@ -10,14 +13,34 @@ async function initDailyPlayer() {
         });
 }
 
-function initGuesses() {
+function initCookies() {
     if (document.cookie.length !== 0) {
-        let cookies = document.cookie.split(";");
-        let cookieGuesses = cookies[0].substring(8).split(",");
-        for (let i = 0; i < cookieGuesses.length; i++) {
-            guess(cookieGuesses[i]);
+        cookies = document.cookie.split(";");
+        cookies.forEach((cookie) => {
+           let parts =  cookie.split("=");
+           cookieMap.set(parts[0], parts[1]);
+        });
+
+        if (cookieMap.has("streak")) {
+            streak = cookieMap.get("streak");
+            $('#streak').html(streak);
+        }
+        if (cookieMap.has("guesses")) {
+            initGuesses();
         }
     }
+}
+
+function initGuesses() {
+    let cookieGuesses = cookieMap.get("guesses").split(",");
+    cookieGuesses.forEach((cookie) => {
+        guess(cookie);
+    })
+    /*
+    for (let i = 0; i < cookieGuesses.length; i++) {
+
+    }
+     */
 }
 
 function autocomplete(inp) {
@@ -117,11 +140,24 @@ function autocomplete(inp) {
     });
 }
 
+function initCountdown() {
+    let countDownTo = new Date();
+    countDownTo.setHours(23,59,59);
+    let timer = setInterval( () => {
+        let dist = countDownTo.getTime() - new Date().getTime();
+        let hours = Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutes = Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((dist % (1000 * 60)) / 1000);
+        $('#countdown').html("Resets in: " + hours + "h " + minutes + "m " + seconds + "s ");
+    },1000);
+}
+
 async function init() {
     autocomplete(document.getElementById("guess"));
     db.players.forEach(player => {playerNames.push(player.name)});
     await initDailyPlayer();
-    initGuesses();
+    initCookies();
+
 }
 
 init();
