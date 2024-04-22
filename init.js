@@ -15,7 +15,7 @@ async function initDailyPlayer() {
 
 function initCookies() {
     if (document.cookie.length !== 0) {
-        cookies = document.cookie.split(";");
+        cookies = document.cookie.split("; ");
         cookies.forEach((cookie) => {
            let parts =  cookie.split("=");
            cookieMap.set(parts[0], parts[1]);
@@ -23,7 +23,7 @@ function initCookies() {
 
         if (cookieMap.has("streak")) {
             streak = cookieMap.get("streak");
-            $('#streak').html(streak);
+            $('#streak').html("&#128293; " + streak).text();pa
         }
         if (cookieMap.has("guesses")) {
             initGuesses();
@@ -157,6 +157,7 @@ async function init() {
     db.players.forEach(player => {playerNames.push(player.name)});
     await initDailyPlayer();
     initCookies();
+    initCountdown();
 
 }
 

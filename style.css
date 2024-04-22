@@ -54,10 +54,16 @@ body {
     background-color: orange;
 }
 
-#countdown, #streak {
-    margin-top: 10px;
+#infoDisplay {
+    display: flex;
+    justify-content: center;
+}
+
+#infoDisplay > div {
+    margin: auto;
     border: 1px solid black;
     border-radius: 2px;
-    width: 10%;
+    width: 12%;
     text-align: center;
+    padding: 5px;
 }

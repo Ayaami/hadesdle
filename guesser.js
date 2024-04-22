@@ -55,7 +55,6 @@ function guess(name = "") {
     if (rightGuess) {
         $('#guess').prop('disabled', true);
         $('#submit').prop('disabled', true);
-        initCountdown();
         incrementStreak();
     } $('#guess').val('');
 }
