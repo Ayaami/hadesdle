@@ -23,7 +23,7 @@ function initCookies() {
 
         if (cookieMap.has("streak")) {
             streak = cookieMap.get("streak");
-            $('#streak').html("&#128293; " + streak).text();pa
+            $('#streak').html("&#128293; " + streak);
         }
         if (cookieMap.has("guesses")) {
             initGuesses();
@@ -36,11 +36,6 @@ function initGuesses() {
     cookieGuesses.forEach((cookie) => {
         guess(cookie);
     })
-    /*
-    for (let i = 0; i < cookieGuesses.length; i++) {
-
-    }
-     */
 }
 
 function autocomplete(inp) {

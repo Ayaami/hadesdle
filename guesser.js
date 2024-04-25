@@ -13,7 +13,6 @@ function guess(name = "") {
         let c = new Date();
         c.setHours(23,59,59);
         document.cookie = "guesses=" + guesses.toString() + "; expires=" + c.toUTCString() +";";
-
     }
     guessedName = guessedName.toUpperCase();
     let guess;
@@ -23,6 +22,9 @@ function guess(name = "") {
             guess = db.players[i];
             i = db.players.length;
         }
+    }
+    if (guess === undefined) {
+        return;
     }
     let res = "<div class='flex-container'>";
     params.forEach(function (param) {
@@ -55,7 +57,9 @@ function guess(name = "") {
     if (rightGuess) {
         $('#guess').prop('disabled', true);
         $('#submit').prop('disabled', true);
-        incrementStreak();
+        if ($('#guess').val() !== "") {
+            incrementStreak();
+        }
     } $('#guess').val('');
 }
 
@@ -65,6 +69,6 @@ function incrementStreak() {
     date.setDate(date.getDate() + 1);
     date.setHours(23,59,59);
     document.cookie = "streak=" + streak.toString() + "; expires=" + date.toUTCString() +";";
-    $('#streak').html(streak);
+    $('#streak').html(("&#128293; " + streak));
 }
 
