@@ -1,12 +1,12 @@
-let todayPlayer;
-let playerNames = [];
-const params = ["name","team","nationality","role","birthyear"];
+let todayChar;
+let charNames = [];
+const params = ["name","gender","affiliation","relation","game","status"];
 let guesses = [];
 let cookies = [];
 let cookieMap = new Map();
 let streak = 0;
-async function initDailyPlayer() {
-    todayPlayer = await fetch("./dailyPlayer.json")
+async function initDailyChar() {
+    todayChar = await fetch("./dailyChar.json")
         .then(response => response.json())
         .then( json => {
             return json;
@@ -56,16 +56,16 @@ function autocomplete(inp) {
         /*append the DIV element as a child of the autocomplete container:*/
         this.parentNode.appendChild(a);
         /*for each item in the array...*/
-        for (i = 0; i < playerNames.length; i++) {
+        for (i = 0; i < charNames.length; i++) {
             /*check if the item starts with the same letters as the text field value:*/
-            if (playerNames[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
+            if (charNames[i].substr(0, val.length).toUpperCase() == val.toUpperCase()) {
                 /*create a DIV element for each matching element:*/
                 b = document.createElement("DIV");
                 /*make the matching letters bold:*/
-                b.innerHTML = "<strong>" + playerNames[i].substr(0, val.length) + "</strong>";
-                b.innerHTML += playerNames[i].substr(val.length);
+                b.innerHTML = "<strong>" + charNames[i].substr(0, val.length) + "</strong>";
+                b.innerHTML += charNames[i].substr(val.length);
                 /*insert a input field that will hold the current array item's value:*/
-                b.innerHTML += "<input type='hidden' value='" + playerNames[i] + "'>";
+                b.innerHTML += "<input type='hidden' value='" + charNames[i] + "'>";
                 /*execute a function when someone clicks on the item value (DIV element):*/
                 b.addEventListener("click", function(e) {
                     /*insert the value for the autocomplete text field:*/
@@ -149,8 +149,8 @@ function initCountdown() {
 
 async function init() {
     autocomplete(document.getElementById("guess"));
-    db.players.forEach(player => {playerNames.push(player.name)});
-    await initDailyPlayer();
+    db.chars.forEach(char => {charNames.push(char.name)});
+    await initDailyChar();
     initCookies();
     initCountdown();
 

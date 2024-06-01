@@ -1,0 +1,8 @@
+{
+  "name":"Hades",
+  "gender": "Male",
+  "affiliation":"House of Hades",
+  "relation":"Father",
+  "game":["1","2"],
+  "status": "God"
+}

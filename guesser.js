@@ -9,7 +9,7 @@ function guess(name = "") {
         return;
     } else {
         guesses.push(guessedName);
-        playerNames.splice(playerNames.indexOf(guessedName), 1);
+        charNames.splice(charNames.indexOf(guessedName), 1);
         let c = new Date();
         c.setHours(23,59,59);
         document.cookie = "guesses=" + guesses.toString() + "; expires=" + c.toUTCString() +";";
@@ -17,10 +17,10 @@ function guess(name = "") {
     guessedName = guessedName.toUpperCase();
     let guess;
     let rightGuess = true;
-    for (var i = 0; i < db.players.length; i++) {
-        if (db.players[i].name.toUpperCase() === guessedName) {
-            guess = db.players[i];
-            i = db.players.length;
+    for (var i = 0; i < db.chars.length; i++) {
+        if (db.chars[i].name.toUpperCase() === guessedName) {
+            guess = db.chars[i];
+            i = db.chars.length;
         }
     }
     if (guess === undefined) {
@@ -29,25 +29,20 @@ function guess(name = "") {
     let res = "<div class='flex-container'>";
     params.forEach(function (param) {
         let paramValue = guess[param];
-        let todayPlayerValue = todayPlayer[param];
-        if (param === "nationality") {
-            if (paramValue.length === todayPlayerValue.length && paramValue.toString() === todayPlayerValue.toString()) {
+        let todayCharValue = todayChar[param];
+        if (param === "game") {
+            if (paramValue.length === todayCharValue.length && paramValue.toString() === todayCharValue.toString()) {
                 res += "<div class='right-guess'>" + paramValue + "</div>";
-            } else if (paramValue.filter(value => todayPlayerValue.includes(value)).length > 0) {
+            } else if (paramValue.filter(value => todayCharValue.includes(value)).length > 0) {
                 res += "<div class='partly-guess'>" + paramValue + "</div>";
             } else {
                 res += "<div class='wrong-guess'>" + paramValue + "</div>";
                 rightGuess = false;
             }
-        } else if (paramValue === todayPlayerValue) {
+        } else if (paramValue === todayCharValue) {
             res += "<div class='right-guess'>" + paramValue + "</div>";
-        } else if (param === "birthyear") {
-            if (paramValue < todayPlayerValue) {
-                res += "<div class='wrong-guess'>" + paramValue + "&#9&#8593" + "</div>";
-            } else {
-                res += "<div class='wrong-guess'>" + paramValue + "&#9&#8595" + "</div>";
-            }
-        } else {
+        }
+        else {
             res += "<div class='wrong-guess'>" + paramValue + "</div>";
             rightGuess = false;
         }

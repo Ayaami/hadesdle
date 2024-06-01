@@ -2,16 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Prodle</title>
+    <title>Hadesdle</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="database.js"></script>
+<script src="hdatabase.js"></script>
 <script src="guesser.js"></script>
 <div class="search-container">
     <div class="autocomplete">
-        <input id="guess" type="text" placeholder="Search Player.." name="search">
+        <input id="guess" type="text" placeholder="Search Character.." name="search">
     </div>
     <button id="submit" onclick="guess()"></button>
 
@@ -23,10 +23,11 @@
 <div id="guess-container">
     <div class="flex-container" id="columns">
         <div class="column">Name</div>
-        <div class="column">Team</div>
-        <div class="column">Nationality</div>
-        <div class="column">Role</div>
-        <div class="column">Birthyear</div>
+        <div class="column">Gender</div>
+        <div class="column">Affiliation</div>
+        <div class="column">Relation to Z & M</div>
+        <div class="column">Game(s)</div>
+        <div class="column">Status</div>
     </div>
 </div>
 <script>

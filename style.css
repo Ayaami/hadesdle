@@ -1,20 +1,11 @@
 @import url("autocomplete.css");
 @font-face {
-    font-family: DrukWide;
-    src: url(DrukWide-Bold-Trial.otf);
+
 }
 
 
 body {
     text-align: center;
-    font-family: DrukWide;
-
-    background-image: url("lec-wallpaper.png");
-    background-repeat : repeat;
-    background-attachment: fixed;
-    background-position: center ;
-
-
 }
 
 .search-container {

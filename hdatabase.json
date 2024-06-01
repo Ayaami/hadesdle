@@ -1,0 +1,6 @@
+{
+  "chars": [
+    {"name": "Hades", "gender": "Male", "affiliation": "House of Hades", "relation": "Father", "game": ["1","2"], "status": "God"},
+    {"name": "Zagreus", "gender": "Male", "affiliation": "House of Hades", "relation": "Self", "game": ["1"], "status": "Demi-God"}
+  ]
+}
