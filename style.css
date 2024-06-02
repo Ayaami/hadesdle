@@ -6,6 +6,9 @@
 
 body {
     text-align: center;
+    background-image: url("Tartarus.jpeg");
+    background-size: 100%;
+    color: white;
 }
 
 .search-container {

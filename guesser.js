@@ -40,7 +40,11 @@ function guess(name = "") {
                 rightGuess = false;
             }
         } else if (paramValue === todayCharValue) {
-            res += "<div class='right-guess'>" + paramValue + "</div>";
+            if (param === "name") {
+                res += "<div style='background-color: white; padding: 0'>" + "<img src='Hades.webp' height='100%' width='100%' alt='Hades'>" + "</div>";
+            } else {
+                res += "<div class='right-guess'>" + paramValue + "</div>";
+            }
         }
         else {
             res += "<div class='wrong-guess'>" + paramValue + "</div>";

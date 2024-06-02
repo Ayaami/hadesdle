@@ -6,11 +6,22 @@ let cookies = [];
 let cookieMap = new Map();
 let streak = 0;
 async function initDailyChar() {
+    todayChar = JSON.parse('{' +
+        '  "name":"Hades",' +
+        '  "gender": "Male",' +
+        '  "affiliation":"House of Hades",' +
+        '  "relation":"Parent",' +
+        '  "game":["1","2"],' +
+        '  "status": "God"' +
+        '}')
+    /*
     todayChar = await fetch("./dailyChar.json")
         .then(response => response.json())
         .then( json => {
             return json;
         });
+
+     */
 }
 
 function initCookies() {
