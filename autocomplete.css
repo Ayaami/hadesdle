@@ -7,15 +7,16 @@
 input {
     border: 1px solid transparent;
     border-radius: 10%;
-    background-color: #f1f1f1;
+    background-color: #d7ffe9;
     padding: 10px;
     font-size: 16px;
+    font-family: CaeserDressing-Regular, serif;
 }
 input[type=text] {
     /* background-color: #f1f1f1;
 
      */
-    background-color: darkgray;
+    background-color: #a8fcd4;
 }
 input[type=submit] {
     background-color: DodgerBlue;
@@ -35,8 +36,9 @@ input[type=submit] {
 .autocomplete-items div {
     padding: 10px;
     cursor: pointer;
-    background-color: #fff;
+    background-color: #a8fcd4;
     border-bottom: 1px solid #d4d4d4;
+    color: black;
 }
 .autocomplete-items div:hover {
     /*when hovering an item:*/
