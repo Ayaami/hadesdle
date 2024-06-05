@@ -39,10 +39,12 @@ function guess(name = "") {
                 res += "<div class='wrong-guess'>" + paramValue + "</div>";
                 rightGuess = false;
             }
-        } else if (param === "name") {
-            res += "<div style='background-color: lightgray; '>" + "<img src='CharImgs/" + paramValue + ".webp' alt='Hades' style='object-fit: contain; max-height: 100%; max-width: 100%;'>" + "</div>";
         } else if (paramValue === todayCharValue) {
+            if (param === "name") {
+                res += "<div style='background-color: white; padding: 0'>" + "<img src='Hades.webp' height='100%' width='100%' alt='Hades'>" + "</div>";
+            } else {
                 res += "<div class='right-guess'>" + paramValue + "</div>";
+            }
         }
         else {
             res += "<div class='wrong-guess'>" + paramValue + "</div>";
