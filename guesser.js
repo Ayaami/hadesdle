@@ -31,12 +31,18 @@ function guess(name = "") {
         let paramValue = guess[param];
         let todayCharValue = todayChar[param];
         if (param === "game") {
-            if (paramValue.length === todayCharValue.length && paramValue.toString() === todayCharValue.toString()) {
-                res += "<div class='right-guess'>" + paramValue + "</div>";
-            } else if (paramValue.filter(value => todayCharValue.includes(value)).length > 0) {
-                res += "<div class='partly-guess'>" + paramValue + "</div>";
+            let text;
+            if (paramValue.length === 2) {
+                text = "1 & 2"
             } else {
-                res += "<div class='wrong-guess'>" + paramValue + "</div>";
+                text = paramValue;
+            }
+            if (paramValue.length === todayCharValue.length && paramValue.toString() === todayCharValue.toString()) {
+                res += "<div class='right-guess'>" + text + "</div>";
+            } else if (paramValue.filter(value => todayCharValue.includes(value)).length > 0) {
+                res += "<div class='partly-guess'>" + text + "</div>";
+            } else {
+                res += "<div class='wrong-guess'>" + text + "</div>";
                 rightGuess = false;
             }
         } else if (param === "name") {

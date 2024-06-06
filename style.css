@@ -6,6 +6,7 @@
 
 body {
     text-align: center;
+    justify-content: center;
     background-image: url("Tartarus.jpeg");
     background-size: auto;
     background-attachment: fixed;
@@ -114,4 +115,37 @@ body {
 #headImg {
     margin: -2%;
 
+}
+
+#footer {
+    display: flex;
+    justify-content: center;
+}
+
+#ruleBox {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 5%;
+    background-color: #a8fcd4;
+    border: 4px solid black;
+    border-radius: 5%;
+    width: 10%;
+    color: black;
+    font-size: 80%;
+}
+
+.colorBox {
+    width: 10px;
+    height: 10px;
+    border: 2px solid black;
+    border-radius: 5%;
+    margin-right: 5px;
+}
+
+.rule {
+    display: flex;
+
+    margin: 8px;
 }
