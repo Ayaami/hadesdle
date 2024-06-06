@@ -37,21 +37,49 @@ function guess(name = "") {
             } else {
                 text = paramValue;
             }
+            res +=
+                "<div class='flip-card'>" +
+                "   <div class='flip-card-inner'>" +
+                "       <div class='flip-card-front'></div>" +
+                "       <div class='flip-card-back'>";
+
             if (paramValue.length === todayCharValue.length && paramValue.toString() === todayCharValue.toString()) {
-                res += "<div class='right-guess'>" + text + "</div>";
+               res += "<div class='right-guess'>" + text + "</div>";
             } else if (paramValue.filter(value => todayCharValue.includes(value)).length > 0) {
                 res += "<div class='partly-guess'>" + text + "</div>";
             } else {
                 res += "<div class='wrong-guess'>" + text + "</div>";
                 rightGuess = false;
             }
+            res +=
+                "       </div>" +
+                "   </div>" +
+                "</div>";
         } else if (param === "name") {
             res += "<div style='background-color: lightgray; '>" + "<img src='CharImgs/" + paramValue + ".webp' alt='Hades' style='object-fit: contain; max-height: 100%; max-width: 100%;'>" + "</div>";
         } else if (paramValue === todayCharValue) {
-                res += "<div class='right-guess'>" + paramValue + "</div>";
+                //res += "<div class='right-guess'>" + paramValue + "</div>";
+            res +=
+                "<div class='flip-card'>" +
+                "   <div class='flip-card-inner'>" +
+                "       <div class='flip-card-front'></div>" +
+                "       <div class='flip-card-back'>" +
+                "           <div class='right-guess'>" + paramValue + "</div>" +
+                "       </div>" +
+                "   </div>" +
+                "</div>";
         }
         else {
-            res += "<div class='wrong-guess'>" + paramValue + "</div>";
+            //res += "<div class='wrong-guess'>" + paramValue + "</div>";
+            res +=
+                "<div class='flip-card'>" +
+                "   <div class='flip-card-inner'>" +
+                "       <div class='flip-card-front'></div>" +
+                "       <div class='flip-card-back'>" +
+                "           <div class='wrong-guess'>" + paramValue + "</div>" +
+                "       </div>" +
+                "   </div>" +
+                "</div>";
             rightGuess = false;
         }
     });
