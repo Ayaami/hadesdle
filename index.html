@@ -11,7 +11,25 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="hdatabase.js"></script>
 <script src="guesser.js"></script>
-<img src="assets/Hades%20II%20Logo.png" width="30%" id="headImg">
+<div id="header">
+    <img src="assets/Hades%20II%20Logo.png" id="headImg">
+    <div id="ruleBox">
+        <span style="font-size: 115%; margin-top: 1%; margin-bottom: 1%"><u><b>Explanation:</b></u></span>
+        <div class='rule'>
+            <div class='colorBox' style="background-color: lightcoral;"></div>
+            <span>Wrong guess</span>
+        </div>
+        <div class='rule'>
+            <div class='colorBox' style="background-color: lightgreen;"></div>
+            <span>Right guess</span>
+        </div>
+        <div class='rule'>
+            <div class='colorBox' style="background-color: orange;"></div>
+            <span>Partly-right guess</span>
+        </div>
+    </div>
+</div>
+
 <div class="search-container">
     <div class="autocomplete">
         <input id="guess" type="text" placeholder="Search Character ..." name="search">
@@ -30,25 +48,11 @@
         <div class="column">Affiliation</div>
         <div class="column">Relation to Z. & M.</div>
         <div class="column">Game(s)</div>
-        <div class="column">Status</div>
+        <div class="column">entity</div>
     </div>
 </div>
 <div id="footer">
-    <div id="ruleBox">
-        <span style="font-size: 115%; margin-top: 1%; margin-bottom: 1%"><u><b>Explanation:</b></u></span>
-        <div class='rule'>
-            <div class='colorBox' style="background-color: lightcoral;"></div>
-            <span>Wrong guess</span>
-        </div>
-        <div class='rule'>
-            <div class='colorBox' style="background-color: lightgreen;"></div>
-            <span>Right guess</span>
-        </div>
-        <div class='rule'>
-            <div class='colorBox' style="background-color: orange;"></div>
-            <span>Partly-right guess</span>
-        </div>
-    </div>
+
 </div>
 
 <script>

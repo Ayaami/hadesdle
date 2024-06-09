@@ -92,6 +92,7 @@ function guess(name = "") {
             incrementStreak();
         }
     } $('#guess').val('');
+    window.scrollTo(0, document.body.scrollHeight);
 }
 
 function incrementStreak() {

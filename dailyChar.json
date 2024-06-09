@@ -4,5 +4,5 @@
   "affiliation":"House of Hades",
   "relation":"Parent",
   "game":["1","2"],
-  "status": "God"
+  "entity": "God"
 }

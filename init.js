@@ -1,6 +1,6 @@
 let todayChar;
 let charNames = [];
-const params = ["name","gender","affiliation","relation","game","status"];
+const params = ["name","gender","affiliation","relation","game","entity"];
 let guesses = [];
 let cookies = [];
 let cookieMap = new Map();
@@ -12,7 +12,7 @@ async function initDailyChar() {
         '  "affiliation":"House of Hades",' +
         '  "relation":"Parent",' +
         '  "game":["1","2"],' +
-        '  "status": "God"' +
+        '  "entity": "God"' +
         '}')
     /*
     todayChar = await fetch("./dailyChar.json")

@@ -19,7 +19,7 @@ input[type=text] {
     background-color: #a8fcd4;
 }
 input[type=submit] {
-    background-color: DodgerBlue;
+    background-color: darkseagreen;
     color: #fff;
 }
 .autocomplete-items {
@@ -46,6 +46,6 @@ input[type=submit] {
 }
 .autocomplete-active {
     /*when navigating through the items using the arrow keys:*/
-    background-color: DodgerBlue !important;
+    background-color: darkseagreen !important;
     color: #ffffff;
 }
